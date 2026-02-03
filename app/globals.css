@@ -3,6 +3,11 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  /* Integritas BI brand */
+  --trust-blue: #0078d4;
+  --trust-blue-dark: #106ebe;
+  --power-bi-yellow: #ffb900;
+  --power-bi-yellow-light: #fff4d6;
 }
 
 @theme inline {
