@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
 import {
   LayoutGrid,
   Copy,
@@ -13,9 +14,13 @@ import {
   CheckCircle2,
   Mail,
   Send,
+  FileSpreadsheet,
 } from "lucide-react";
 
 export default function Home() {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitMessage, setSubmitMessage] = useState<string | null>(null);
+
   return (
     <div className="min-h-screen font-sans text-[#1a1a1a] antialiased">
       {/* ─── Header ─── */}
@@ -199,6 +204,109 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ─── 3B. CASE STUDY ─── */}
+      <section className="bg-slate-50 px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+        <div className="mx-auto max-w-6xl">
+          <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
+            <div>
+              <span className="inline-block rounded-full bg-[#ffb900]/15 px-4 py-1.5 text-sm font-medium text-[#0078d4]">
+                Praktijkvoorbeeld
+              </span>
+              <h2 className="mt-4 text-3xl font-bold text-slate-900 sm:text-4xl">
+                Praktijkvoorbeeld: Groothandel Jansen
+              </h2>
+              <p className="mt-4 text-lg leading-relaxed text-slate-600">
+                Een typisch MKB-bedrijf dat van handmatig Excel-werk naar
+                geautomatiseerde sturing is gegaan.
+              </p>
+              <dl className="mt-8 space-y-6">
+                <div className="rounded-2xl border border-slate-200 bg-white/80 p-5 shadow-sm">
+                  <dt className="text-sm font-semibold uppercase tracking-wide text-[#0078d4]">
+                    De uitdaging
+                  </dt>
+                  <dd className="mt-2 text-slate-700">
+                    Wekelijks 4 uur kwijt aan het handmatig samenvoegen van 3
+                    Excel-sheets voor voorraadbeheer.
+                  </dd>
+                </div>
+                <div className="rounded-2xl border border-slate-200 bg-white/80 p-5 shadow-sm">
+                  <dt className="text-sm font-semibold uppercase tracking-wide text-[#0078d4]">
+                    De oplossing
+                  </dt>
+                  <dd className="mt-2 text-slate-700">
+                    Een geautomatiseerd Power BI dashboard dat direct verbinding
+                    maakt met het ERP-systeem.
+                  </dd>
+                </div>
+                <div className="rounded-2xl border border-emerald-200 bg-emerald-50/80 p-5 shadow-sm">
+                  <dt className="text-sm font-semibold uppercase tracking-wide text-emerald-700">
+                    Het resultaat
+                  </dt>
+                  <dd className="mt-2 text-slate-800">
+                    Real-time inzicht in marges en voorraad. Fouten gereduceerd
+                    tot 0. Tijdwinst: 16 uur per maand.
+                  </dd>
+                </div>
+              </dl>
+            </div>
+            <div className="relative">
+              <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+                <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-500">
+                  Van Excel naar Dashboard
+                </h3>
+                <div className="mt-6 grid gap-4 sm:grid-cols-2">
+                  <div className="flex flex-col justify-between rounded-xl border border-slate-200 bg-slate-50 p-5">
+                    <div className="flex items-center gap-3">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#ffb900]/15 text-[#0078d4]">
+                        <FileSpreadsheet className="h-5 w-5" />
+                      </div>
+                      <div>
+                        <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                          Voor
+                        </p>
+                        <p className="text-sm font-medium text-slate-900">
+                          Handmatig Excel
+                        </p>
+                      </div>
+                    </div>
+                    <p className="mt-4 text-xs text-slate-600">
+                      Meerdere bestanden, kopiëren &amp; plakken, foutgevoelig.
+                    </p>
+                  </div>
+                  <div className="flex flex-col justify-between rounded-xl border border-[#0078d4]/30 bg-[#0078d4]/5 p-5">
+                    <div className="flex items-center gap-3">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#0078d4] text-white">
+                        <BarChart3 className="h-5 w-5" />
+                      </div>
+                      <div>
+                        <p className="text-xs font-semibold uppercase tracking-wide text-[#0078d4]">
+                          Na
+                        </p>
+                        <p className="text-sm font-medium text-slate-900">
+                          Power BI Dashboard
+                        </p>
+                      </div>
+                    </div>
+                    <p className="mt-4 text-xs text-slate-700">
+                      Eén centraal dashboard, real-time gekoppeld aan het
+                      ERP-systeem.
+                    </p>
+                  </div>
+                </div>
+                <p className="mt-6 text-xs text-slate-500">
+                  Visual ter illustratie. In de praktijk vullen we dit met jouw
+                  eigen KPI&apos;s, marges en voorraaddata.
+                </p>
+              </div>
+              <div
+                className="pointer-events-none absolute -right-4 -bottom-4 h-24 w-24 rounded-2xl bg-[#ffb900]/20"
+                aria-hidden
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* ─── 4. HOW WE WORK (Process) ─── */}
       <section
         id="werkwijze"
@@ -367,9 +475,50 @@ export default function Home() {
             <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm sm:p-10">
               <form
                 className="space-y-6"
-                onSubmit={(e) => e.preventDefault()}
-                noValidate
+                onSubmit={async (e) => {
+                  e.preventDefault();
+                  setSubmitMessage(null);
+                  setIsSubmitting(true);
+
+                  try {
+                    const form = e.currentTarget;
+                    const formData = new FormData(form);
+
+                    const response = await fetch(
+                      "https://formspree.io/f/mbdadzwo",
+                      {
+                        method: "POST",
+                        headers: {
+                          Accept: "application/json",
+                        },
+                        body: formData,
+                      }
+                    );
+
+                    if (response.ok) {
+                      form.reset();
+                      setSubmitMessage(
+                        "Bedankt voor je aanvraag! We nemen zo snel mogelijk contact met je op."
+                      );
+                    } else {
+                      setSubmitMessage(
+                        "Er ging iets mis bij het versturen. Probeer het later opnieuw of mail naar info@integritas-bi.com."
+                      );
+                    }
+                  } catch (error) {
+                    setSubmitMessage(
+                      "Er ging iets mis bij het versturen. Controleer je verbinding of mail naar info@integritas-bi.com."
+                    );
+                  } finally {
+                    setIsSubmitting(false);
+                  }
+                }}
               >
+                <input
+                  type="hidden"
+                  name="_subject"
+                  value="Nieuwe Quickscan Aanvraag!"
+                />
                 <div>
                   <label
                     htmlFor="name"
@@ -415,12 +564,32 @@ export default function Home() {
                     className="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-slate-900 placeholder-slate-400 focus:border-[#0078d4] focus:outline-none focus:ring-2 focus:ring-[#0078d4]/20"
                   />
                 </div>
+                <div>
+                  <label
+                    htmlFor="message"
+                    className="block text-sm font-medium text-slate-700"
+                  >
+                    Waar kunnen we je mee helpen?
+                  </label>
+                  <textarea
+                    id="message"
+                    name="message"
+                    rows={4}
+                    placeholder="Beschrijf kort je situatie en wat je wilt bereiken."
+                    className="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-slate-900 placeholder-slate-400 focus:border-[#0078d4] focus:outline-none focus:ring-2 focus:ring-[#0078d4]/20"
+                  />
+                </div>
                 <button
                   type="submit"
-                  className="w-full rounded-full bg-[#0078d4] py-3.5 font-medium text-white transition hover:bg-[#106ebe] sm:w-auto sm:px-8"
+                  disabled={isSubmitting}
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#0078d4] px-8 py-3.5 font-semibold text-white shadow-sm transition hover:bg-[#106ebe] hover:shadow-md disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
                 >
-                  Verstuur aanvraag
+                  <span>{isSubmitting ? "Versturen..." : "Verstuur aanvraag"}</span>
+                  <Send className="h-4 w-4" />
                 </button>
+                {submitMessage && (
+                  <p className="text-sm text-slate-600">{submitMessage}</p>
+                )}
               </form>
             </div>
           </div>
